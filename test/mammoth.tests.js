@@ -49,6 +49,24 @@ test('empty paragraphs are ignored by default', function() {
     });
 });
 
+test('getUserStyle should return null for non-existent style', function() {
+    var docxPath = path.join(__dirname, "test-data/single-paragraph.docx");
+    return mammoth.getUserStyle({path: docxPath}, "Non-existent Style").then(function(result) {
+        assert.equal(result.value, null);
+        assert.deepEqual(result.messages, []);
+    });
+});
+
+test('getUserStyle should return style information for existing style', function() {
+    var docxPath = path.join(__dirname, "test-data/single-paragraph.docx");
+    return mammoth.getUserStyle({path: docxPath}, "Normal").then(function(result) {
+        assert.notEqual(result.value, null);
+        assert.equal(result.value.name, "Normal");
+        // Normal style should have default properties
+        assert.deepEqual(result.messages, []);
+    });
+});
+
 test('empty paragraphs are preserved if ignoreEmptyParagraphs is false', function() {
     var docxPath = path.join(__dirname, "test-data/empty.docx");
     return mammoth.convertToHtml({path: docxPath}, {ignoreEmptyParagraphs: false}).then(function(result) {
