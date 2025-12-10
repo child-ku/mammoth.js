@@ -25,7 +25,7 @@
     "jszip": "^3.7.1",
     "lop": "^0.4.2",
     "path-is-absolute": "^1.0.0",
-    "underscore": "^1.13.1",
+    "underscore": "^1.13.7",
     "xmlbuilder": "^10.0.0"
   },
   "devDependencies": {
